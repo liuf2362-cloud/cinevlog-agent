@@ -287,6 +287,7 @@ def detect_available_backends() -> Dict[str, Any]:
         "playwright": importlib.util.find_spec("playwright") is not None,
         "openai_api_key_set": bool(os.environ.get("OPENAI_API_KEY")),
         "vision_api_key_set": bool(os.environ.get("VISION_API_KEY") or os.environ.get("OPENAI_API_KEY")),
+        "vision_fallback_key_set": bool(os.environ.get("VISION_FALLBACK_API_KEY") or os.environ.get("DASHSCOPE_API_KEY")),
         "asr_api_key_set": bool(os.environ.get("ASR_API_KEY") or os.environ.get("OPENAI_API_KEY")),
         "dotenv_loaded": LOADED_ENV_FILE,
     }

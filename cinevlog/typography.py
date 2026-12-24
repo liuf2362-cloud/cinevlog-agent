@@ -449,7 +449,18 @@ def render_cinematic_segment(
     subprocess.run(cmd_mux, check=True)
     if os.path.exists(temp_video_only):
         os.remove(temp_video_only)
+    # Release every reference to the memmap before deleting the temp file (Windows keeps the handle locked otherwise)
+    try:
+        del frame, stab_frame
+    except NameError:
+        pass
+    del frames
     del frame_store
+    import gc
+    gc.collect()
     if os.path.exists(frame_store_path):
-        os.remove(frame_store_path)
+        try:
+            os.remove(frame_store_path)
+        except PermissionError:
+            pass
     return True
